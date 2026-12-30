@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang=«ru» data-theme=«dark»>
+<head>
+  <meta charset=«UTF-8» />
+  <meta name=«viewport» content=«width=device-width, initial-scale=1.0» />
+  <title>Light a Star — Небозвезда</title>
+  <meta name=«description» content=«Зажги свою звезду на настоящем небе» />
+
+  <link rel=«stylesheet» href=«css/themes.css» />
+  <link rel=«stylesheet» href=«css/main.css» />
+  <link rel=«stylesheet» href=«css/map.css» />
+
+  <link rel=«preconnect» href=«https://fonts.googleapis.com»>
+  <link rel=«preconnect» href=«https://fonts.gstatic.com» crossorigin>
+  <link href=«https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap» rel=«stylesheet»>
+</head>
+<body>
+
+  <!— Карта на весь фон —>
+  <div class=«sky-background» id=«skyMap»>
+    <canvas id=«skyCanvas»></canvas>
+  </div>
+
+  <!— Верхняя панель —>
+  <header class=«top-bar»>
+    <div class=«top-bar__left»>
+      <!— Позже здесь будет счётчик —>
+    </div>
+
+    <div class=«top-bar__center»>
+      <h1 class=«site-title»>Light a Star</h1>
+    </div>
+
+    <div class=«top-bar__right»>
+      <button class=«theme-toggle» id=«themeToggle» aria-label=«Тема»>
+        <span class=«theme-toggle__icon theme-toggle__icon—sun»>☀️</span>
+        <span class=«theme-toggle__icon theme-toggle__icon—moon»>☾</span>
+      </button>
+      <a href=«#» class=«top-link»>Войти</a>
+      <a href=«#» class=«top-link top-link—accent»>Мои звёзды</a>
+    </div>
+  </header>
+
+  <!— Главная кнопка —>
+  <div class=«main-action»>
+    <button class=«btn-ignite» id=«openModal»>
+      Зажечь звезду
+    </button>
+  </div>
+
+  <!— Модальное окно —>
+  <div class=«modal» id=«starModal»>
+    <div class=«modal__overlay» id=«modalOverlay»></div>
+    <div class=«modal__window»>
+      <button class=«modal__close» id=«closeModal»>×</button>
+      
+      <h2 class=«modal__title»>Выберите звезду</h2>
+      <p class=«modal__subtitle»>Найдите свою или выберите из рекомендаций</p>
+
+      <div class=«search-box»>
+        <input type=«text» id=«starSearch» placeholder=«Поиск по названию или координатам...» />
+      </div>
+
+      <div class=«filters»>
+        <button class=«filter-btn active» data-filter=«all»>Все</button>
+        <button class=«filter-btn» data-filter=«cheap»>от 24 ₽</button>
+        <button class=«filter-btn» data-filter=«medium»>1 000 – 5 000 ₽</button>
+        <button class=«filter-btn» data-filter=«rare»>Редкие</button>
+      </div>
+
+      <div class=«stars-list» id=«starsList»>
+        <!— Сюда будут подставляться звёзды —>
+        <div class=«star-card»>
+          <div class=«star-card__name»>HIP 87937</div>
+          <div class=«star-card__info»>Магнитуда 7.2 · 24 ₽</div>
+        </div>
+        <div class=«star-card»>
+          <div class=«star-card__name»>Вега</div>
+          <div class=«star-card__info»>α Лиры · 8 500 ₽</div>
+        </div>
+        <div class=«star-card»>
+          <div class=«star-card__name»>Сириус</div>
+          <div class=«star-card__info»>α Большого Пса · 12 000 ₽</div>
+        </div>
+      </div>
+
+      <button class=«btn-primary full-width» id=«confirmStar» disabled>
+        Выбрать эту звезду
+      </button>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
